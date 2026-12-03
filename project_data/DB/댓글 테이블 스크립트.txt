@@ -1,0 +1,17 @@
+CREATE TABLE comments (
+    Cmt_no          NUMBER          CONSTRAINT pk_comments PRIMARY KEY,
+    User_no         NUMBER          NOT NULL,
+    Post_no         NUMBER          NOT NULL,
+    Parent_cmt_no   NUMBER,
+    Contents        CLOB            NOT NULL,
+    Post_date       DATE            DEFAULT SYSDATE NOT NULL,
+    Cmt_status      VARCHAR2(20)    DEFAULT 'active' NOT NULL,
+    
+    CONSTRAINT fk_comments_user FOREIGN KEY (User_no) REFERENCES users(User_no),
+    CONSTRAINT fk_comments_post FOREIGN KEY (Post_no) REFERENCES posts(Post_no),
+    CONSTRAINT fk_comments_parent FOREIGN KEY (Parent_cmt_no) REFERENCES comments(Cmt_no)
+);
+
+CREATE SEQUENCE comments_seq
+START WITH 1
+INCREMENT BY 1;

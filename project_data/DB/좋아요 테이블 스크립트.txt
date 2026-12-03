@@ -1,0 +1,7 @@
+CREATE TABLE post_like (
+    User_no NUMBER NOT NULL,
+    Post_no NUMBER NOT NULL,
+    CONSTRAINT pk_post_like PRIMARY KEY (User_no, Post_no),
+    CONSTRAINT fk_post_like_user FOREIGN KEY (User_no) REFERENCES users(User_no),
+    CONSTRAINT fk_post_like_post FOREIGN KEY (Post_no) REFERENCES posts(Post_no)
+);
